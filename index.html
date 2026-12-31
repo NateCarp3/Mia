@@ -992,7 +992,9 @@ html.lenis, html.lenis body { height: auto; }
 .slide-back { position: absolute; inset: 0; display: flex; filter: blur(48px) brightness(.75); }
 .slide-back img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; }
 .slide-row { position: absolute; left: var(--pl); right: var(--pr); top: var(--pt); bottom: var(--pb); display: flex; align-items: center; gap: var(--gap); margin-inline: auto; max-width: calc((100cqh - var(--pt) - var(--pb)) * var(--sum) + 2 * var(--gap)); }
-.slide-row img { flex: 1 1 0; min-width: 0; width: 0; height: auto; box-shadow: 0 18px 44px #0009; }
+/* --soft is how far each photo's edge melts into the blur behind it. */
+.slide-row img { --soft: 22px; --melt: transparent, #0006 calc(var(--soft) * .35), #000d calc(var(--soft) * .7), #000 var(--soft), #000 calc(100% - var(--soft)), #000d calc(100% - var(--soft) * .7), #0006 calc(100% - var(--soft) * .35), transparent; flex: 1 1 0; min-width: 0; width: 0; height: auto; -webkit-mask-image: linear-gradient(to right, var(--melt)), linear-gradient(to bottom, var(--melt)); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, var(--melt)), linear-gradient(to bottom, var(--melt)); mask-composite: intersect; }
+.plate-dot[hidden] { display: none !important; }
 .plate-nav { position: absolute; z-index: 11; right: 1.25rem; bottom: 1.1rem; text-align: right; color: var(--foreground); }
 .plate-nav > div { display: flex; justify-content: flex-end; margin-right: -.45rem; }
 .plate-nav { text-shadow: 0 1px 10px #160504, 0 0 3px #160504; }
@@ -1002,8 +1004,16 @@ html.lenis, html.lenis body { height: auto; }
 .plate-pause i { width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; } .plate-pause.off i { width: 0; height: 0; border-color: transparent transparent transparent currentColor; border-width: 6px 0 6px 10px; }
 @media (width >= 64rem) { .plate-nav { right: 2.5rem; bottom: 2rem; } .plate-name { font-size: 1.5rem; } }
 @media (width >= 40rem) and (width < 64rem) { .hero { min-height: 60rem; } .hero .hero-media { inset: 30.5rem 0 5.5rem 0; width: auto; } .plate { --pt: 1.5rem; --pb: 1.5rem; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
-@media (width < 40rem) { .hero { min-height: 46rem; } .hero .hero-media { inset: auto 0 7.4rem 0; width: auto; height: min(100% - 34rem, 66vw); } .plate { --pt: .75rem; --pb: .75rem; --pl: 1.25rem; --pr: 1.25rem; --gap: .5rem; } .slide-back { --fx: 6%; --fr: 6%; filter: blur(24px) brightness(.75); } .plate-nav { bottom: 4.1rem; } }
-@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+@media (width < 40rem) {
+  .hero { height: max(100lvh, 62.5rem); } .hero .hero-media { inset: 25.75rem 0 7.4rem 0; width: auto; }
+  .plate { --pt: .5rem; --pb: .5rem; --pl: 1.25rem; --pr: 1.25rem; } .plate-nav { bottom: 4.1rem; }
+  .slide-back { --fx: 6%; --fr: 6%; filter: blur(28px) brightness(.75); }
+  .slide-back img { position: absolute; inset: 0; width: 100%; } .slide-row { max-width: none; }
+  .slide-row img { --soft: 16px; position: absolute; inset: 0; margin: auto; width: auto; height: min(100%, (100cqw - var(--pl) - var(--pr)) / var(--r)); aspect-ratio: var(--r); }
+  .slide-back img, .slide-row img { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s; }
+  .slide-back img.now, .slide-row img.now { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .slide, .slide img { transition: none !important; } }
 .mark-link { margin-block: 0 !important; padding-block: 0 !important; }
 .menu-photo { width: 100%; height: 108%; object-fit: cover; }
 .slip { display: flex; flex-direction: column; gap: .55rem; width: 100%; height: 88%; padding: 1.6rem 1.2rem; background: #fff; color: var(--foreground-inverse); font: .75rem/1.2 var(--font-mono); box-shadow: 0 1rem 2.5rem #16050426; }
@@ -2201,22 +2211,22 @@ const HERO = {
     lede: "Comfort food catering by Mia. Wings, empanadas, baked mac and banana pudding for your table.",
     cta: { label: "build your order", href: "#full" },
   },
-  /* The intro slides: three tall photos each, always shown whole. Give each photo's real width and height. */
+  /* The intro slides: three tall photos each, always shown whole. Phones show one photo at a time. Give each photo's real width and height. */
   slides: [
     { name: "Wings, full buffet, mac and cheese", photos: [
-      { src: "img/tray-wings.jpg", width: 760, height: 1347, alt: "A full tray of garlic wings" },
-      { src: "img/tray-buffet.jpg", width: 760, height: 1012, alt: "A buffet line with shrimp skewers and empanadas in chafing dishes" },
-      { src: "img/tray-mac.jpg", width: 720, height: 1276, alt: "A pan of baked mac and cheese" },
+      { name: "Party wings", src: "img/tray-wings.jpg", width: 760, height: 1347, alt: "A full tray of garlic wings" },
+      { name: "Full buffet", src: "img/tray-buffet.jpg", width: 760, height: 1012, alt: "A buffet line with shrimp skewers and empanadas in chafing dishes" },
+      { name: "Mac and cheese", src: "img/tray-mac.jpg", width: 720, height: 1276, alt: "A pan of baked mac and cheese" },
     ] },
     { name: "Brunch, salmon pasta, meal prep", photos: [
-      { src: "img/tray-brunch.jpg", width: 760, height: 1347, alt: "Trays of French toast, eggs, grits, sausage and bacon" },
-      { src: "img/tray-salmon.jpg", width: 760, height: 951, alt: "Grilled salmon over creamy penne" },
-      { src: "img/tray-mealprep.jpg", width: 760, height: 1347, alt: "Meal prep boxes with grilled salmon, rice and vegetables" },
+      { name: "Brunch trays", src: "img/tray-brunch.jpg", width: 760, height: 1347, alt: "Trays of French toast, eggs, grits, sausage and bacon" },
+      { name: "Salmon pasta", src: "img/tray-salmon.jpg", width: 760, height: 951, alt: "Grilled salmon over creamy penne" },
+      { name: "Meal prep", src: "img/tray-mealprep.jpg", width: 760, height: 1347, alt: "Meal prep boxes with grilled salmon, rice and vegetables" },
     ] },
     { name: "Red velvet, peach cobbler, Biscoff", photos: [
-      { src: "img/tray-redvelvet.jpg", width: 760, height: 1350, alt: "Red velvet pudding cups topped with shortbread cookies" },
-      { src: "img/tray-cobbler.jpg", width: 760, height: 1012, alt: "Rows of peach cobbler cups" },
-      { src: "img/tray-biscoff.jpg", width: 760, height: 1350, alt: "A cup of Biscoff banana pudding topped with a shortbread cookie" },
+      { name: "Red velvet pudding", src: "img/tray-redvelvet.jpg", width: 760, height: 1350, alt: "Red velvet pudding cups topped with shortbread cookies" },
+      { name: "Peach cobbler cups", src: "img/tray-cobbler.jpg", width: 760, height: 1012, alt: "Rows of peach cobbler cups" },
+      { name: "Biscoff pudding", src: "img/tray-biscoff.jpg", width: 760, height: 1350, alt: "A cup of Biscoff banana pudding topped with a shortbread cookie" },
     ] },
   ],
   slideSeconds: 5,
@@ -2560,13 +2570,28 @@ function siteHeader({ links, order, logoMask, brand, info }) {
    away or it is paused, and starts paused under reduced motion. */
 function slideCycle(section, slides, seconds) {
   const shots = $$(section, ".slide"), dots = $$(section, ".plate-dot"), name = $(section, ".plate-name"), pause = $(section, ".plate-pause");
+  /* A step is a whole slide on wide screens and a single photo on phones. */
+  const phone = window.matchMedia("(width < 40rem)");
+  const wide = slides.map((slide, i) => ({ slide: i, photo: 0, name: slide.name }));
+  const single = slides.flatMap((slide, i) => slide.photos.map((photo, k) => ({ slide: i, photo: k, name: photo.name })));
+  let steps = phone.matches ? single : wide;
   let now = 0, paused = reduced(), since = Date.now();
   const show = (next) => {
     now = next; since = Date.now();
-    shots.forEach((shot, i) => { shot.classList.toggle("on", i === now); if (i === now) shot.removeAttribute("aria-hidden"); else shot.setAttribute("aria-hidden", "true"); });
-    dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === now)));
-    name.textContent = slides[now].name;
+    const step = steps[now];
+    shots.forEach((shot, i) => {
+      shot.classList.toggle("on", i === step.slide);
+      if (i === step.slide) shot.removeAttribute("aria-hidden"); else shot.setAttribute("aria-hidden", "true");
+      if (i === step.slide) for (const row of shot.children) [...row.children].forEach((img, k) => img.classList.toggle("now", k === step.photo));
+    });
+    dots.forEach((dot, i) => {
+      dot.hidden = i >= steps.length;
+      if (!dot.hidden) { dot.setAttribute("aria-label", `Show ${steps[i].name}`); dot.setAttribute("aria-pressed", String(i === now)); }
+    });
+    name.textContent = step.name;
   };
+  show(0);
+  phone.addEventListener("change", () => { const at = steps[now].slide; steps = phone.matches ? single : wide; show(steps.findIndex((step) => step.slide === at)); });
   const setPaused = (value) => {
     paused = value; since = Date.now();
     pause.classList.toggle("off", paused);
@@ -2579,8 +2604,8 @@ function slideCycle(section, slides, seconds) {
     since = Date.now();
     window.setInterval(() => {
       if (paused || document.hidden || section.getBoundingClientRect().bottom < 80) { since = Date.now(); return; }
-      const next = (now + 1) % shots.length;
-      if (Date.now() - since >= seconds * 1000 && $$(shots[next], "img").every((img) => img.complete)) show(next);
+      const next = (now + 1) % steps.length, wait = seconds * (phone.matches ? 700 : 1000);
+      if (Date.now() - since >= wait && $$(shots[steps[next].slide], "img").every((img) => img.complete)) show(next);
     }, 250);
   });
 }
@@ -2591,11 +2616,11 @@ function hero({ copy, slides, slideSeconds, info }) {
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
       <figure class="hero-media">
-        <div class="hero-model"><div class="hero-lean"><div class="plate">${slides.map((slide, i) => `<div class="slide${i ? "" : " on"}"${i ? ' aria-hidden="true"' : ""} style="--sum:${slide.photos.reduce((sum, photo) => sum + photo.width / photo.height, 0)}"><div class="slide-back" aria-hidden="true">${slide.photos.map((photo) => `<img src="${esc(photo.src)}" alt="">`).join("")}</div><div class="slide-row">${slide.photos.map((photo) => `<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" style="flex-grow:${photo.width / photo.height}">`).join("")}</div></div>`).join("")}</div></div></div>
+        <div class="hero-model"><div class="hero-lean"><div class="plate">${slides.map((slide, i) => `<div class="slide${i ? "" : " on"}"${i ? ' aria-hidden="true"' : ""} style="--sum:${slide.photos.reduce((sum, photo) => sum + photo.width / photo.height, 0)}"><div class="slide-back" aria-hidden="true">${slide.photos.map((photo) => `<img src="${esc(photo.src)}" alt="">`).join("")}</div><div class="slide-row">${slide.photos.map((photo) => `<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" style="flex-grow:${photo.width / photo.height};--r:${photo.width / photo.height}">`).join("")}</div></div>`).join("")}</div></div></div>
       </figure>
       <div class="plate-nav" role="group" aria-label="Food pictures">
         <p class="plate-name">${esc(slides[0].name)}</p>
-        <div>${slides.map((slide, i) => `<button type="button" class="plate-dot" aria-label="Show ${esc(slide.name)}" aria-pressed="${!i}"><i></i></button>`).join("")}<button type="button" class="plate-pause" aria-label="Pause the pictures"><i></i></button></div>
+        <div>${slides.flatMap((slide) => slide.photos).map(() => `<button type="button" class="plate-dot"><i></i></button>`).join("")}<button type="button" class="plate-pause" aria-label="Pause the pictures"><i></i></button></div>
       </div>
       <div class="hero-copy">
         <div class="hero-copy-grid">
