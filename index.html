@@ -2240,6 +2240,8 @@ const HERO = {
     ] },
   ],
   slideSeconds: 5,
+  /* The border around the opening photos: "caramel" or "flame". */
+  border: "caramel",
   info: { hours: ["PRE-ORDERS", "ONLY"], address: ["NEW JERSEY", "ATLANTA, GA"], social: SOCIAL },
 };
 const MENU = {
@@ -2751,7 +2753,74 @@ void main() {
   alpha = clamp(alpha + grain, 0.0, 1.0);
   fragColor = vec4(clamp(color + grain, 0.0, alpha), alpha);
 }`;
-function flameBorder(section) {
+/* Caramel border: glossy sauce that runs down over the photo. Made for this site. */
+const CARAMEL = { speed: 0.5, arrive: 0.8 };
+const CARAMEL_FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 uSize; uniform vec2 uOrigin; uniform float uRatio; uniform vec2 uCenter; uniform vec2 uHalf; uniform float uRadius;
+uniform float uTime; uniform float uPower; uniform float uSeed;
+out vec4 fragColor;
+float hash(float n) { return fract(sin(n * 91.345 + uSeed * 17.13) * 47453.5453); }
+float blend(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+float box(vec2 q, vec2 b, float r) { q = abs(q) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+/* One run of caramel: thick where it leaves the edge, thin in the middle, a heavy bead at the tip. */
+float run(vec2 q, float len, float r) {
+  float y = clamp(q.y, 0.0, len), k = len > 0.0 ? y / len : 1.0;
+  float w = r * (0.62 + 0.38 * smoothstep(0.45, 1.0, k) + 0.3 * (1.0 - smoothstep(0.0, 0.3, k)));
+  return length(vec2(q.x, q.y - y)) - w;
+}
+float drips(vec2 q, float width, float cell, float reach, float salt, float d) {
+  float n = max(floor(width / cell), 1.0), c = width / n, at = floor(q.x / c);
+  for (float o = -1.0; o < 1.5; o += 1.0) {
+    float i = at + o;
+    if (i < 0.0 || i >= n) continue;
+    float a = hash(i + salt), b = hash(i * 3.7 + salt + 5.0), e = hash(i * 7.1 + salt + 11.0);
+    float len = reach * (0.16 + 0.84 * a * a) * (0.9 + 0.1 * sin(uTime * (0.7 + b) + e * 6.28));
+    len *= smoothstep(0.1 * e, 0.75 + 0.25 * e, uPower);
+    float x = (i + 0.5 + (b - 0.5) * 0.45) * c;
+    d = blend(d, run(vec2(q.x - x, q.y), len, mix(4.6, 7.8, e)), 15.0);
+  }
+  return d;
+}
+float map(vec2 p) {
+  vec2 q = p - uCenter;
+  float edge = box(q, uHalf, uRadius);
+  float wave = sin(p.x * 0.045 + uSeed) + sin(p.y * 0.038 + uSeed * 2.0) + 0.6 * sin((p.x - p.y) * 0.083);
+  float top = 1.0 - smoothstep(-uHalf.y, -uHalf.y + 34.0, q.y);
+  float d = abs(edge + 1.0) - (6.0 + wave * 0.9 + top * 5.0);
+  float side = uRadius * 0.75, wide = 2.0 * (uHalf.x - side);
+  vec2 from = p - (uCenter - uHalf) - vec2(side, 3.0);
+  if (from.y < uHalf.y * 1.2) d = drips(from, wide, 31.0, min(uHalf.y * 0.42, 120.0), 0.0, d);
+  else d = drips(from - vec2(0.0, 2.0 * uHalf.y - 3.0), wide, 46.0, 21.0, 40.0, d);
+  return d;
+}
+float dome(float d) { float t = clamp(-d / 9.0, 0.0, 1.0); return 9.0 * sqrt(t * (2.0 - t)); }
+void main() {
+  vec2 p = vec2(gl_FragCoord.x / uRatio, uSize.y - gl_FragCoord.y / uRatio) - uOrigin;
+  float d = map(p);
+  float show = smoothstep(0.02, 0.4, uPower);
+  float shade = 0.5 * (1.0 - smoothstep(-6.0, 9.0, map(p - vec2(2.0, 5.0)))) * show;
+  float cover = (1.0 - smoothstep(-0.75, 0.75, d)) * show;
+  if (cover <= 0.0) { fragColor = vec4(vec3(0.09, 0.02, 0.0) * shade, shade); return; }
+  float h = dome(d);
+  vec2 slope = vec2(dome(map(p + vec2(1.0, 0.0))) - h, dome(map(p + vec2(0.0, 1.0))) - h);
+  slope += 0.07 * vec2(sin(p.y * 0.07 - uTime * 1.6 + p.x * 0.02), cos(p.x * 0.06 + p.y * 0.05 - uTime * 1.3));
+  vec3 n = normalize(vec3(-slope, 0.85));
+  float body = h / 9.0;
+  vec3 light = normalize(vec3(-0.68, -0.6, 0.62));
+  float lit = max(dot(n, light), 0.0);
+  /* Thin caramel is dark at the rim, glowing amber where light passes through its lower side. */
+  vec3 color = mix(vec3(0.30, 0.09, 0.005), vec3(0.74, 0.39, 0.075), smoothstep(0.05, 0.95, body));
+  color *= 0.62 + 0.62 * lit;
+  color += vec3(0.62, 0.35, 0.05) * pow(max(dot(n, normalize(vec3(0.4, 0.8, 0.35))), 0.0), 2.5) * 0.55;
+  float gloss = max(dot(n, normalize(light + vec3(0.0, 0.0, 1.0))), 0.0);
+  color += vec3(1.0, 0.86, 0.62) * (smoothstep(0.955, 0.99, gloss) * 0.8 + pow(gloss, 12.0) * 0.16);
+  color = min(color, 1.0);
+  float alpha = cover + shade * (1.0 - cover);
+  fragColor = vec4(color * cover + vec3(0.09, 0.02, 0.0) * shade * (1.0 - cover), alpha);
+}`;
+function photoBorder(section, kind) {
+  const caramel = kind !== "flame", speed = caramel ? CARAMEL.speed : FLAME.speed, arrive = caramel ? CARAMEL.arrive : 0.3;
   const plate = $(section, ".plate"), canvas = document.createElement("canvas"), M = 40;
   canvas.className = "flame"; canvas.setAttribute("aria-hidden", "true");
   /* Without WebGL the photos get a plain glowing amber outline instead. */
@@ -2759,7 +2828,7 @@ function flameBorder(section) {
   const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) return plain();
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, FLAME_VERTEX], [gl.FRAGMENT_SHADER, FLAME_FRAGMENT]]) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, FLAME_VERTEX], [gl.FRAGMENT_SHADER, caramel ? CARAMEL_FRAGMENT : FLAME_FRAGMENT]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
   }
@@ -2771,7 +2840,7 @@ function flameBorder(section) {
   const spots = {};
   const set = (name, ...v) => { spots[name] ??= gl.getUniformLocation(program, name); gl["uniform" + v.length + "f"](spots[name], ...v); };
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const frames = $$(section, ".slide-row img").map((img) => ({ img, power: 0 }));
+  const frames = $$(section, ".slide-row img").map((img, seed) => ({ img, seed, power: 0 }));
   const phone = window.matchMedia("(width < 40rem)");
   let width = 1, height = 1, ratio = 1, time = 20, last = 0, paused = reduced(), seen = true, raf = 0, dirty = true;
   const measure = () => {
@@ -2791,14 +2860,14 @@ function flameBorder(section) {
     set("uSize", width, height); set("uRatio", ratio); set("uTime", time); set("uReveal", 1); set("uInk", 0);
     set("uCore", ...rgb(FLAME.core)); set("uGlowColor", ...rgb(FLAME.glow)); set("uIntensity", FLAME.intensity); set("uGlow", FLAME.haze);
     set("uThickness", FLAME.thickness); set("uStrands", FLAME.strands); set("uChaos", FLAME.chaos); set("uSpread", FLAME.spread); set("uFlicker", FLAME.flicker);
-    for (const { x, y, w, h, power } of frames) {
+    for (const { x, y, w, h, power, seed } of frames) {
       if (power < 0.01 || !w) continue;
       const hx = w / 2, hy = h / 2, r = Math.min(FLAME.radius, hx, hy), vr = Math.min(r + 48, hx, hy);
       const around = 4 * (hx - vr + hy - vr + (Math.PI / 2) * vr);
       gl.scissor(Math.floor(x * ratio), Math.floor((height - y - h - M * 2) * ratio), Math.ceil((w + M * 2) * ratio), Math.ceil((h + M * 2) * ratio));
       set("uOrigin", x, y); set("uCenter", hx + M, hy + M); set("uHalf", hx, hy); set("uRadius", r); set("uParam", hx - vr, hy - vr, vr); set("uPerimeter", around);
       set("uCells", Math.round(around / 75), Math.round(around / 25), Math.round(around / 9), Math.round(around / 4)); set("uSoft", Math.round(around / 150), Math.round(around / 50));
-      set("uPower", power);
+      set("uPower", power); set("uSeed", seed + 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };
@@ -2810,12 +2879,12 @@ function flameBorder(section) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     if (dirty) measure();
-    if (!paused) time += dt * FLAME.speed;
+    if (!paused) time += dt * speed;
     let moving = !paused;
     for (const frame of frames) {
       const on = frame.img.closest(".slide").classList.contains("on") && (!phone.matches || frame.img.classList.contains("now"));
       const goal = on ? 1 : 0;
-      if (Math.abs(goal - frame.power) > 0.004) { frame.power += (goal - frame.power) * (1 - Math.exp(-dt / 0.3)); moving = true; } else frame.power = goal;
+      if (Math.abs(goal - frame.power) > 0.004) { frame.power += (goal - frame.power) * (1 - Math.exp(-dt / (goal ? arrive : 0.3))); moving = true; } else frame.power = goal;
     }
     draw();
     if (moving) wake();
@@ -2825,8 +2894,8 @@ function flameBorder(section) {
   document.addEventListener("visibilitychange", wake);
   return { pause(value) { paused = value; wake(); }, wake };
 }
-function slideCycle(section, slides, seconds) {
-  const flame = flameBorder(section);
+function slideCycle(section, slides, seconds, border) {
+  const frame = photoBorder(section, border);
   const shots = $$(section, ".slide"), dots = $$(section, ".plate-dot"), name = $(section, ".plate-name"), pause = $(section, ".plate-pause");
   /* A step is a whole slide on wide screens and a single photo on phones. */
   const phone = window.matchMedia("(width < 40rem)");
@@ -2846,12 +2915,12 @@ function slideCycle(section, slides, seconds) {
       dot.hidden = i >= steps.length;
       if (!dot.hidden) { dot.setAttribute("aria-label", `Show ${steps[i].name}`); dot.setAttribute("aria-pressed", String(i === now)); }
     });
-    name.textContent = step.name; flame.wake();
+    name.textContent = step.name; frame.wake();
   };
   show(0);
   phone.addEventListener("change", () => { const at = steps[now].slide; steps = phone.matches ? single : wide; show(steps.findIndex((step) => step.slide === at)); });
   const setPaused = (value) => {
-    paused = value; since = Date.now(); flame.pause(value);
+    paused = value; since = Date.now(); frame.pause(value);
     pause.classList.toggle("off", paused);
     pause.setAttribute("aria-label", paused ? "Play the pictures" : "Pause the pictures");
   };
@@ -2867,7 +2936,7 @@ function slideCycle(section, slides, seconds) {
     }, 250);
   });
 }
-function hero({ copy, slides, slideSeconds, info }) {
+function hero({ copy, slides, slideSeconds, border, info }) {
   const section = html(`
   <section class="hero" id="top" aria-label="Introduction" data-header-theme="dark">
     ${opalesceMarkup()}
@@ -2907,7 +2976,7 @@ function hero({ copy, slides, slideSeconds, info }) {
     inOwnTask(() => opalesce($(section, ".opalesce")));
     const figure = $(section, ".hero-media");
     inview(figure, { mode: "once", from: { opacity: 0, scale: 1.06 }, to: { opacity: 1, scale: 1 }, config: { tension: 45, friction: 24 } });
-    slideCycle(section, slides, slideSeconds);
+    slideCycle(section, slides, slideSeconds, border);
 
     const gated = [];
     gated.push(inview($(section, ".hero-eyebrow"), { mode: "once", enabled: false, from: { opacity: 0, y: 10 }, to: { opacity: 1, y: 0 }, config: REVEAL_90 }));
