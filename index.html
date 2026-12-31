@@ -1002,7 +1002,13 @@ html.lenis, html.lenis body { height: auto; }
 .plate-nav button { display: grid; place-items: center; width: 24px; height: 32px; }
 .plate-dot i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; transition: background .3s; } .plate-dot[aria-pressed="true"] i { background: var(--accent); border-color: var(--accent); }
 .plate-pause i { width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; } .plate-pause.off i { width: 0; height: 0; border-color: transparent transparent transparent currentColor; border-width: 6px 0 6px 10px; }
-@media (width >= 64rem) { .plate-nav { right: 2.5rem; bottom: 2rem; } .plate-name { font-size: 1.5rem; } }
+/* Computers: the photos and their caption sit centred between the headline and the right edge. */
+@media (width >= 64rem) {
+  .hero { --photos-from: max(22.5rem, 27vw + 2rem); }
+  .hero .hero-media { left: var(--photos-from); width: auto; } .plate { --pl: 4.5vw; --pr: 4.5vw; } .slide-back { --fr: 15%; }
+  .plate-nav { left: var(--photos-from); right: 0; bottom: 2rem; text-align: center; pointer-events: none; } .plate-nav button { pointer-events: auto; }
+  .plate-nav > div { justify-content: center; margin-right: 0; } .plate-name { font-size: 1.5rem; }
+}
 @media (width >= 40rem) and (width < 64rem) { .hero { min-height: 60rem; } .hero .hero-media { inset: 30.5rem 0 5.5rem 0; width: auto; } .plate { --pt: 1.5rem; --pb: 1.5rem; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
 @media (width < 40rem) {
   .hero { height: max(100lvh, 62.5rem); } .hero .hero-media { inset: 25.75rem 0 7.4rem 0; width: auto; }
