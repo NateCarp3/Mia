@@ -986,7 +986,7 @@ html.lenis, html.lenis body { height: auto; }
 .hero .hero-media { position: absolute; inset: 0 0 4.25rem auto; height: auto; width: min(62vw, (100lvh - 4.25rem) * 1.5); min-height: 0; margin: 0; }
 .hero-lean, .plate { position: absolute; inset: 0; }
 .plate { --fx: 15%; --fr: 6%; --fy: 14%; --ease-x: transparent, #0003 calc(var(--fx) * .3), #000b calc(var(--fx) * .7), #000 var(--fx), #000 calc(100% - var(--fr)), #000b calc(100% - var(--fr) * .7), #0003 calc(100% - var(--fr) * .3), transparent; --ease-y: transparent, #0003 calc(var(--fy) * .3), #000b calc(var(--fy) * .7), #000 var(--fy), #000 calc(100% - var(--fy)), #000b calc(100% - var(--fy) * .7), #0003 calc(100% - var(--fy) * .3), transparent; -webkit-mask-image: linear-gradient(to right, var(--ease-x)), linear-gradient(to bottom, var(--ease-y)); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, var(--ease-x)), linear-gradient(to bottom, var(--ease-y)); mask-composite: intersect; }
-.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 65%; opacity: 0; transition: opacity 1.1s ease; }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.1s ease; }
 .plate img.on { opacity: 1; }
 .plate-nav { position: absolute; z-index: 11; right: 1.25rem; bottom: 1.1rem; text-align: right; color: var(--foreground); }
 .plate-nav > div { display: flex; justify-content: flex-end; margin-right: -.45rem; }
@@ -2196,7 +2196,7 @@ const HERO = {
     lede: "Comfort food catering by Mia. Wings, empanadas, baked mac and banana pudding for your table.",
     cta: { label: "build your order", href: "#full" },
   },
-  /* The intro cycles through these. Use wide photos, 5:4 (1160 x 928 or larger). */
+  /* The intro cycles through these. Use wide photos, 7:5 (1400 x 1000 or larger). */
   plates: [
     { name: "Full buffet", src: "img/intro-buffet.jpg", alt: "A buffet line with shrimp skewers and empanadas in chafing dishes" },
     { name: "Party wings", src: "img/intro-wings.jpg", alt: "Garlic parmesan wings" },
@@ -2577,7 +2577,7 @@ function hero({ copy, plates, plateSeconds, info }) {
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
       <figure class="hero-media">
-        <div class="hero-model"><div class="hero-lean"><div class="plate">${plates.map((plate, i) => `<img class="${i ? "" : "on"}" src="${esc(plate.src)}" alt="${esc(plate.alt)}" width="1160" height="928"${i ? ' aria-hidden="true"' : ""}>`).join("")}</div></div></div>
+        <div class="hero-model"><div class="hero-lean"><div class="plate">${plates.map((plate, i) => `<img class="${i ? "" : "on"}" src="${esc(plate.src)}" alt="${esc(plate.alt)}" width="1400" height="1000"${i ? ' aria-hidden="true"' : ""}>`).join("")}</div></div></div>
       </figure>
       <div class="plate-nav" role="group" aria-label="Food pictures">
         <p class="plate-name">${esc(plates[0].name)}</p>
