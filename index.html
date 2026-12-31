@@ -7,7 +7,7 @@
 <title>OhMia Goodness Catering</title>
 <meta name="claude:search" content="Website preview for OhMia Goodness, a comfort food caterer in New Jersey and Atlanta. Visitors scroll past featured dishes, build a tray order with prices, watch it print on a receipt, then email or copy it. Dark brown, gold and white with large type and food photos. Also called a catering landing page, restaurant website or tray order form.">
 <script src="vendor/lenis.min.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Geist:wght@600;700&family=Space+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Grandstander:wght@600;700&family=Nunito:wght@600;700;800&display=swap">
 <style>
 
 /* ==========================================================================
@@ -66,7 +66,7 @@
   --raw-leading-headline: 0.9;
   --raw-leading-copy: 1.2;
 
-  --raw-tracking-tight: -0.03em;
+  --raw-tracking-tight: 0em;
   --raw-tracking-label: 0.1em;
   --raw-tracking-slash: -0.23em;
   --raw-tracking-slash-space: -0.115em;
@@ -365,8 +365,8 @@
 
   /* The @theme bindings that are not tokens: the four faces and the ease. */
   --font-onest: "Onest", system-ui, sans-serif;
-  --font-geist: "Geist", system-ui, sans-serif;
-  --font-space-mono: "Space Mono", ui-monospace, monospace;
+  --font-geist: "Grandstander", system-ui, sans-serif;
+  --font-space-mono: "Nunito", system-ui, sans-serif;
   --font-allura: "Allura", cursive;
   --font-sans: var(--font-onest);
   --font-display: var(--font-geist);
@@ -1039,11 +1039,19 @@ html.lenis, html.lenis body { height: auto; }
 .full-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .full-fields .wide { grid-column: span 2; }
 .full-print { display: grid; place-items: center; min-height: 52px; margin-top: 1rem; background: var(--foreground-inverse); color: #fff; font: 700 1rem var(--font-display); text-transform: uppercase; } .full::before { content: ""; position: sticky; top: 0; z-index: 20; display: block; height: 4.75rem; margin: -5rem -1.25rem .25rem; background: var(--accent); }
 @media (width >= 40rem) { .full::before { margin: -6.625rem -2.5rem 1.875rem; } }
-:root { --raw-size-footer-address: 12rem; --raw-size-philosophy-claims: 14rem; --raw-size-hero-script-y: 9.4rem; --raw-size-hero-script-x: 16.5rem; --raw-font-size-script: 8rem; }
+:root { --raw-size-footer-address: 12rem; --raw-size-philosophy-claims: 14rem; --raw-size-hero-script-y: 9.4rem; --raw-size-hero-script-x: 13.75rem; --raw-font-size-script: 8rem; }
 @media (width < 40rem) { .full-total b { font-size: 1.5rem; white-space: nowrap; } .full select { padding-inline: .4rem; } .phil-claims { display: flex; } }
 @media (width < 64rem) { .order-actions { justify-content: center; } }
 .full-print:hover { background: #7d160d; }
 .cart-bar { position: fixed; left: 50%; bottom: 1rem; translate: -50% 0; z-index: 40; padding: .9rem 1.5rem; white-space: nowrap; background: var(--foreground-inverse); color: #fff; border: 1px solid var(--accent); font: 700 1rem/1 var(--font-display); text-transform: uppercase; transition: translate .3s; } .cart-bar.away { translate: -50% 6rem; visibility: hidden; }
+/* Type: Grandstander for headings (it echoes the logo lettering), Nunito for reading text. */
+body { font-weight: 600; }
+.hero-lede, .menu-lede, .phil-lede, .order-aside-copy, .phil-claims, .order-note, .footer-tagline { font-family: var(--font-mono); text-transform: none; }
+.full-head > p:last-child { font-family: var(--font-mono); }
+.hero-script { font-weight: 400; }
+.site-footer a[href^="mailto:"], .site-footer a[href*="instagram.com/ohmia"] { text-transform: none; }
+@media (width >= 64rem) { .menu-heading { width: max-content; max-width: 46rem; } }
+.hero-lede, .menu-lede, .phil-lede, .order-aside-copy { font-size: 1.0625rem; line-height: 1.35; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>
 </head>
@@ -1668,7 +1676,7 @@ function html(markup) {
 const $ = (root, selector) => root.querySelector(selector);
 const $$ = (root, selector) => [...root.querySelectorAll(selector)];
 const rem = (n) => `${n / 16}rem`;
-const eyebrowMarkup = (slash, label) => `<span class="tracking-slash">${esc(slash)}</span><span class="tracking-slash-space"> </span>${esc(label)}`;
+const eyebrowMarkup = (slash, label) => esc(label);
 
 /* ==========================================================================
    THE UI INSTRUMENTS — src/components/ui/*, each with its own numbers.
@@ -2185,7 +2193,7 @@ const NAVIGATION = {
 const HERO = {
   copy: {
     eyebrow: { slash: "//", label: "OhMia Goodness Catering" }, headline: "COOKED WITH", script: "love",
-    lede: "COMFORT FOOD CATERING BY MIA. WINGS, EMPANADAS, BAKED MAC AND BANANA PUDDING FOR YOUR TABLE.",
+    lede: "Comfort food catering by Mia. Wings, empanadas, baked mac and banana pudding for your table.",
     cta: { label: "build your order", href: "#full" },
   },
   media: { src: "img/cup.webp", alt: "Biscoff banana pudding topped with a shortbread cookie, with the OhMia Goodness logo", card: { eyebrow: { slash: "//", label: "in the cup" }, name: "BISCOFF PUDDING", price: "$12", meta: ["BANANA PUDDING", "HOMEMADE"] } },
@@ -2214,7 +2222,7 @@ const PHILOSOPHY = {
   copy: {
     headline: "YOUR WEEK, ALREADY COOKED.",
     lede: "Homemade meals, portioned to your goals and ready for the fridge.",
-    claims: ["SIX MEAL MINIMUM.", "ORDER BY FRIDAY, 8 PM.", "READY SUNDAY."],
+    claims: ["Six meal minimum.", "Order by Friday, 8 PM.", "Ready Sunday."],
     eyebrow: { slash: "//", label: "Meal prep" },
     cta: { label: "ask about meal prep", href: "https://form.jotform.com/261947249974071" },
   },
@@ -2225,14 +2233,14 @@ const ORDER = {
   receipt: { brand: "OHMIA GOODNESS CATERING", cup: { src: "img/logo.png", alt: "", width: 420, height: 415 }, thanks: ["THANK YOU FOR ORDERING WITH OHMIA GOODNESS.", "MIA CONFIRMS THE DATE AND FINAL PRICE."], domain: "@OHMIAGOODNESS_" },
   copy: {
     headline: "YOUR ORDER, HOT OFF THE PRINTER.",
-    note: "SMALL GATHERING OR LARGE EVENT.",
-    aside: "SEND THIS TICKET TO MIA AT MIA@OHMIAGOODNESS.COM, OR COPY IT INTO AN INSTAGRAM MESSAGE.",
+    note: "Small gathering or large event.",
+    aside: "Send this ticket to Mia at mia@ohmiagoodness.com, or copy it into an Instagram message.",
     cta: { label: "email it to mia", href: "mailto:" + EMAIL },
   },
 };
 const FOOTER = {
   logoMask: ASSET.wordmarkMask, swirlMask: ASSET.swirlMask, brand: "OhMia Goodness",
-  tagline: "CATERING THAT DELIGHTS EVERY PALATE.",
+  tagline: "Catering that delights every palate.",
   columns: [
     { heading: "Menu", links: [{ label: "FAVORITES", href: "#menu" }, { label: "FULL MENU", href: "#full" }, { label: "MEAL PREP", href: "#story" }] },
     { heading: "Order", links: [{ label: "START AN ORDER", href: "#full" }, { label: "YOUR TICKET", href: "#order" }] },
