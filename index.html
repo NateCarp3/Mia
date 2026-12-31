@@ -1011,11 +1011,14 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (width >= 40rem) and (width < 64rem) { .hero { min-height: 60rem; } .hero .hero-media { inset: 30.5rem 0 5.5rem 0; width: auto; } .plate { --pt: 1.5rem; --pb: 1.5rem; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
 @media (width < 40rem) {
-  .hero { height: max(100lvh, 62.5rem); } .hero .hero-media { inset: 25.75rem 0 7.4rem 0; width: auto; }
-  .plate { --pt: .5rem; --pb: .5rem; --pl: 1.25rem; --pr: 1.25rem; } .plate-nav { bottom: 4.1rem; }
+  /* Phones, top to bottom: headline, photo, its name and dots, then the text and order link. */
+  .hero { height: auto; min-height: 100lvh; } .hero-content { position: relative; inset: auto; min-height: 100lvh; } .hero-copy { display: contents; color: var(--foreground); }
+  .hero-copy-grid, .hero-copy-body { position: relative; z-index: 10; color: var(--foreground); } .hero-copy-grid { order: 1; } .hero-copy-body { order: 4; margin-top: 1.25rem; } .hero-info { order: 5; margin-top: 1.5rem; }
+  .hero .hero-media { position: relative; order: 2; inset: auto; flex: none; width: auto; height: 29.5rem; margin: -.75rem -1.25rem 0; }
+  .plate { --pt: .5rem; --pb: .5rem; --pl: 1.25rem; --pr: 1.25rem; } .plate-nav { position: relative; order: 3; right: auto; bottom: auto; margin-top: .25rem; }
   .slide-back { --fx: 6%; --fr: 6%; filter: blur(28px) brightness(.75); }
   .slide-back img { position: absolute; inset: 0; width: 100%; } .slide-row { max-width: none; }
-  .slide-row img { --soft: 16px; position: absolute; inset: 0; margin: auto; width: auto; height: min(100%, (100cqw - var(--pl) - var(--pr)) / var(--r)); aspect-ratio: var(--r); }
+  .slide-row img { --soft: 16px; position: absolute; inset: 0; margin: 0 auto auto; width: auto; height: min(100%, (100cqw - var(--pl) - var(--pr)) / var(--r)); aspect-ratio: var(--r); }
   .slide-back img, .slide-row img { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s; }
   .slide-back img.now, .slide-row img.now { opacity: 1; visibility: visible; }
 }
