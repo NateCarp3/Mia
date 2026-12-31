@@ -982,22 +982,21 @@ html.lenis, html.lenis body { height: auto; }
 .footer-mark { width: 5rem; height: 5rem; } .pre-mark { width: 6rem; height: 6rem; }
 @media (width >= 64rem) { .footer-mark { top: 2rem; } .footer-tagline { top: 7.6rem; width: 9rem; } }
 .site-header a, .footer-link, .legal-link { padding-block: .5rem; margin-block: -.5rem; }
-.hero-model { perspective: 900px; }
-.hero-lean { position: absolute; left: 32%; top: 3%; width: 54%; }
-.plate { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #2a0b06; border: clamp(6px, .8vw, 12px) solid #fff6e6; box-shadow: 0 40px 60px #0009; isolation: isolate; }
-.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12) rotate(7deg); transition: opacity .9s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
-.plate img.on { opacity: 1; transform: none; }
-.plate-badge { position: absolute; left: -2%; bottom: -5%; width: 41%; height: auto; filter: drop-shadow(0 12px 18px #0007); }
+.hero .hero-media { position: absolute; inset: 5.5rem 2.5rem 2.5rem 41%; width: auto; height: auto; min-height: 0; margin: 0; }
+.hero-lean, .plate { position: absolute; inset: 0; }
+.plate { --small: .6; --lift: 92; --gap: 24; }
+.plate img { position: absolute; right: 0; bottom: 0; width: auto; max-width: none; transform-origin: 100% 100%; box-shadow: 0 24px 60px #0007; transition: transform 1s cubic-bezier(.3, .75, .2, 1), opacity .7s ease; }
 .plate-nav { position: absolute; z-index: 11; right: 1.25rem; bottom: 1.1rem; text-align: right; color: var(--foreground); }
 .plate-nav > div { display: flex; justify-content: flex-end; margin-right: -.45rem; }
 .plate-name { font: 700 1.125rem/1.1 var(--font-display); }
 .plate-nav button { display: grid; place-items: center; width: 24px; height: 32px; }
 .plate-dot i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; transition: background .3s; } .plate-dot[aria-pressed="true"] i { background: var(--accent); border-color: var(--accent); }
 .plate-pause i { width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; } .plate-pause.off i { width: 0; height: 0; border-color: transparent transparent transparent currentColor; border-width: 6px 0 6px 10px; }
-@media (width >= 64rem) { .hero-lean { left: 38%; top: 7%; width: 50%; } .plate-nav { right: 2.5rem; bottom: 2rem; } .plate-name { font-size: 1.5rem; } }
-@media (width >= 40rem) and (width < 64rem) { .hero-lean { left: 27%; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
-@media (width < 40rem) { .hero-lean { left: auto; right: 6.25rem; top: auto; bottom: 8.9rem; width: clamp(190px, 100svh - 555px, 60%); } .plate-nav { bottom: 4.1rem; } }
-@media (prefers-reduced-motion: reduce) { .plate img { transition: none; transform: none; } }
+@media (width >= 64rem) and (width < 80rem) { .hero .hero-media { left: 45%; } }
+@media (width >= 64rem) { .plate-nav { right: 2.5rem; bottom: 2rem; } .plate-name { font-size: 1.5rem; } }
+@media (width >= 40rem) and (width < 64rem) { .hero { min-height: 60rem; } .hero .hero-media { inset: 31rem 2.5rem 7.5rem 2.5rem; } .plate { --lift: 0; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
+@media (width < 40rem) { .hero { min-height: 49rem; } .hero .hero-media { inset: auto 1.25rem 8.9rem 1.25rem; height: min(100% - 578px, 420px); } .plate { --lift: 0; --gap: 14; } .plate-nav { bottom: 4.1rem; } }
+@media (prefers-reduced-motion: reduce) { .plate img { transition: none; } }
 .mark-link { margin-block: 0 !important; padding-block: 0 !important; }
 .menu-photo { width: 100%; height: 108%; object-fit: cover; }
 .slip { display: flex; flex-direction: column; gap: .55rem; width: 100%; height: 88%; padding: 1.6rem 1.2rem; background: #fff; color: var(--foreground-inverse); font: .75rem/1.2 var(--font-mono); box-shadow: 0 1rem 2.5rem #16050426; }
@@ -2195,14 +2194,14 @@ const HERO = {
     lede: "Comfort food catering by Mia. Wings, empanadas, baked mac and banana pudding for your table.",
     cta: { label: "build your order", href: "#full" },
   },
-  /* The plate cycles through these. "at" picks which part of the photo shows (across, down). */
+  /* The intro cycles through these. Photos show whole, at their own shape. */
   plates: [
-    { name: "Party wings", src: "img/wings.jpg", at: "50% 62%", alt: "A tray of garlic parmesan wings" },
-    { name: "Mac and cheese", src: "img/mac.jpg", at: "50% 75%", alt: "A pan of baked mac and cheese" },
-    { name: "Shrimp skewers", src: "img/shrimp.jpg", at: "50% 50%", alt: "A tray of shrimp skewers with lemon and kale" },
-    { name: "Brunch trays", src: "img/brunch.jpg", at: "50% 100%", alt: "Trays of bacon and sausage" },
-    { name: "Red velvet pudding", src: "img/redvelvet.jpg", at: "50% 100%", alt: "A red velvet pudding cup topped with a shortbread cookie" },
-    { name: "Biscoff pudding", src: "img/biscoff.jpg", at: "85% 50%", alt: "Biscoff banana pudding topped with a shortbread cookie" },
+    { name: "Party wings", src: "img/intro-wings.jpg", width: 1032, height: 1872, alt: "A tray of garlic parmesan wings" },
+    { name: "Mac and cheese", src: "img/intro-mac.jpg", width: 720, height: 1276, alt: "A pan of baked mac and cheese" },
+    { name: "Full buffet", src: "img/intro-buffet.jpg", width: 1080, height: 1438, alt: "A buffet line with shrimp skewers and empanadas in chafing dishes" },
+    { name: "Brunch trays", src: "img/intro-brunch.jpg", width: 1080, height: 1914, alt: "Trays of French toast, eggs, grits, sausage and bacon" },
+    { name: "Red velvet pudding", src: "img/intro-redvelvet.jpg", width: 1080, height: 1918, alt: "Red velvet pudding cups topped with shortbread cookies" },
+    { name: "Biscoff pudding", src: "img/intro-biscoff.jpg", width: 1080, height: 1918, alt: "A cup of Biscoff banana pudding topped with a shortbread cookie" },
   ],
   plateSeconds: 4,
   info: { hours: ["PRE-ORDERS", "ONLY"], address: ["NEW JERSEY", "ATLANTA, GA"], social: SOCIAL },
@@ -2545,10 +2544,27 @@ function siteHeader({ links, order, logoMask, brand, info }) {
    away or it is paused, and starts paused under reduced motion. */
 function plateCycle(section, plates, seconds) {
   const shots = $$(section, ".plate img"), dots = $$(section, ".plate-dot"), name = $(section, ".plate-name"), pause = $(section, ".plate-pause");
+  const stage = $(section, ".plate"), count = shots.length;
   let now = 0, paused = reduced(), since = Date.now();
+  /* The current photo stands at full height; the next one waits beside it, smaller. */
+  const place = () => {
+    const W = stage.clientWidth, H = stage.clientHeight, style = getComputedStyle(stage);
+    const small = parseFloat(style.getPropertyValue("--small")), lift = parseFloat(style.getPropertyValue("--lift")), gap = parseFloat(style.getPropertyValue("--gap"));
+    const ratio = (i) => plates[i].width / plates[i].height, next = (now + 1) % count;
+    const h = Math.min(H, (W - gap) / (ratio(now) + small * ratio(next)));
+    shots.forEach((shot, i) => {
+      const turn = (i - now + count) % count, big = turn === 0 || turn === count - 1;
+      const scale = big ? 1 : small, right = big ? small * ratio(next) * h + gap : 0;
+      shot.style.height = `${h}px`;
+      shot.style.transform = `translate(${-right - (turn === count - 1 ? 60 : 0)}px, ${big ? 0 : -lift}px) scale(${scale})`;
+      shot.style.opacity = turn < 2 ? 1 : 0;
+      shot.style.zIndex = turn === 0 ? 2 : 1;
+    });
+  };
+  new ResizeObserver(place).observe(stage);
   const show = (next) => {
-    now = next; since = Date.now();
-    shots.forEach((shot, i) => { shot.classList.toggle("on", i === now); if (i === now) shot.removeAttribute("aria-hidden"); else shot.setAttribute("aria-hidden", "true"); });
+    now = next; since = Date.now(); place();
+    shots.forEach((shot, i) => { if (i === now) shot.removeAttribute("aria-hidden"); else shot.setAttribute("aria-hidden", "true"); });
     dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === now)));
     name.textContent = plates[now].name;
   };
@@ -2576,7 +2592,7 @@ function hero({ copy, plates, plateSeconds, info }) {
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
       <figure class="hero-media">
-        <div class="hero-model"><div class="hero-lean"><div class="plate">${plates.map((plate, i) => `<img class="${i ? "" : "on"}" src="${esc(plate.src)}" alt="${esc(plate.alt)}" style="object-position:${plate.at}"${i ? ' aria-hidden="true"' : ""}>`).join("")}</div><img class="plate-badge" src="img/logo.png" alt="" width="420" height="413"></div></div>
+        <div class="hero-model"><div class="hero-lean"><div class="plate">${plates.map((plate, i) => `<img src="${esc(plate.src)}" alt="${esc(plate.alt)}" width="${plate.width}" height="${plate.height}"${i ? ' aria-hidden="true"' : ""}>`).join("")}</div></div></div>
       </figure>
       <div class="plate-nav" role="group" aria-label="Food pictures">
         <p class="plate-name">${esc(plates[0].name)}</p>
@@ -2609,7 +2625,6 @@ function hero({ copy, plates, plateSeconds, info }) {
     inOwnTask(() => opalesce($(section, ".opalesce")));
     const figure = $(section, ".hero-media");
     inview(figure, { mode: "once", from: { opacity: 0, scale: 1.06 }, to: { opacity: 1, scale: 1 }, config: { tension: 45, friction: 24 } });
-    pointerLean($(section, ".hero-model"), $(section, ".hero-lean"), { drift: 14 });
     plateCycle(section, plates, plateSeconds);
 
     const gated = [];
