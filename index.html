@@ -623,20 +623,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (width >= 64rem) { .hero-media { position: absolute; left: calc(100% - 2.5rem - 0.847 * var(--size-hero-media-width)); top: var(--size-hero-media-drop); margin-left: 0; margin-right: 0; height: var(--size-hero-media-height); min-height: 100%; width: var(--size-hero-media-width); flex: none; } }
 @media (width >= 90rem) { .hero-media { left: var(--size-hero-media-x); } }
 .hero-model { position: relative; width: 100%; height: 100%; }
-.hero-hit { position: absolute; display: none; left: 27%; right: 15%; top: 5%; bottom: 23%; cursor: grab; touch-action: none; }
-.hero-hit:active { cursor: grabbing; }
-@media (width >= 64rem) { .hero-hit { display: block; pointer-events: auto; } }
 
-.hero-card { pointer-events: none; position: absolute; right: 2.5rem; top: 13%; display: none; width: max-content; }
-@media (width >= 64rem) { .hero-card { display: block; } }
-.hero-card-box { border: 1px solid var(--fg-20); background: var(--bg-70); padding: 1rem 1.25rem; color: var(--foreground); backdrop-filter: blur(12px); }
-.hero-card-eyebrow { font-family: var(--font-mono); font-size: var(--font-size-fine); line-height: var(--line-height-copy); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--fg-45); }
-.hero-card-row { margin-top: 0.75rem; display: flex; align-items: baseline; justify-content: space-between; gap: 2.5rem; }
-.hero-card-name { font-family: var(--font-display); font-weight: 700; font-size: var(--font-size-headline-phone); line-height: var(--line-height-headline); letter-spacing: var(--letter-spacing-tight); text-transform: uppercase; }
-.hero-card-price { font-family: var(--font-mono); font-size: var(--font-size-base); line-height: var(--line-height-flush); font-variant-numeric: tabular-nums; }
-.hero-card-meta { margin-top: 0.75rem; display: flex; align-items: center; gap: 0.625rem; border-top: 1px solid var(--fg-15); padding-top: 0.75rem; font-family: var(--font-mono); font-size: var(--font-size-fine); line-height: var(--line-height-flush); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--fg-55); }
-.hero-card-meta li { display: flex; align-items: center; gap: 0.625rem; }
-.hero-card-meta li > i { display: block; width: 3px; height: 3px; border-radius: 9999px; background: var(--fg-30); }
 
 .hero-copy { order: 1; display: flex; width: 100%; flex-shrink: 0; flex-direction: column; gap: 1rem; color: var(--foreground); }
 @media (width >= 40rem) and (width < 64rem) { .hero-copy { gap: 0.6875rem; margin-bottom: auto; margin-top: 0; } }
@@ -996,10 +983,22 @@ html.lenis, html.lenis body { height: auto; }
 @media (width >= 64rem) { .footer-mark { top: 2rem; } .footer-tagline { top: 7.6rem; width: 9rem; } }
 .site-header a, .footer-link, .legal-link { padding-block: .5rem; margin-block: -.5rem; }
 .hero-model { perspective: 900px; }
-.hero-lean { position: absolute; left: 28%; top: 3%; width: 62%; }
-.hero-cup { width: 100%; filter: drop-shadow(0 40px 50px #0009); }
-@media (width >= 64rem) { .hero-lean { left: 36%; top: 6%; width: 57.5%; } .hero-card { top: 9%; } }
-@media (width < 40rem) { .hero-lean { left: 27%; top: 14%; width: 70%; } }
+.hero-lean { position: absolute; left: 32%; top: 3%; width: 54%; }
+.plate { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #2a0b06; border: clamp(6px, .8vw, 12px) solid #fff6e6; box-shadow: 0 40px 60px #0009; isolation: isolate; }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12) rotate(7deg); transition: opacity .9s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.plate img.on { opacity: 1; transform: none; }
+.plate-badge { position: absolute; left: -2%; bottom: -5%; width: 41%; height: auto; filter: drop-shadow(0 12px 18px #0007); }
+.plate-nav { position: absolute; z-index: 11; right: 1.25rem; bottom: 1.1rem; text-align: right; color: var(--foreground); }
+.plate-nav > div { display: flex; justify-content: flex-end; margin-right: -.45rem; }
+.plate-name { font: 700 1.125rem/1.1 var(--font-display); }
+.plate-nav button { display: grid; place-items: center; width: 24px; height: 32px; }
+.plate-dot i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; transition: background .3s; } .plate-dot[aria-pressed="true"] i { background: var(--accent); border-color: var(--accent); }
+.plate-pause i { width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; } .plate-pause.off i { width: 0; height: 0; border-color: transparent transparent transparent currentColor; border-width: 6px 0 6px 10px; }
+@media (width >= 64rem) { .hero-lean { left: 38%; top: 7%; width: 50%; } .plate-nav { right: 2.5rem; bottom: 2rem; } .plate-name { font-size: 1.5rem; } }
+@media (width >= 40rem) and (width < 64rem) { .hero-lean { left: 27%; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
+@media (width < 40rem) { .hero-lean { left: auto; right: 6.25rem; top: auto; bottom: 8.9rem; width: clamp(190px, 100svh - 555px, 60%); } .plate-nav { bottom: 4.1rem; } }
+@media (prefers-reduced-motion: reduce) { .plate img { transition: none; transform: none; } }
+.mark-link { margin-block: 0 !important; padding-block: 0 !important; }
 .menu-photo { width: 100%; height: 108%; object-fit: cover; }
 .slip { display: flex; flex-direction: column; gap: .55rem; width: 100%; height: 88%; padding: 1.6rem 1.2rem; background: #fff; color: var(--foreground-inverse); font: .75rem/1.2 var(--font-mono); box-shadow: 0 1rem 2.5rem #16050426; }
 .slip b { text-align: center; padding-bottom: .6rem; border-bottom: 1px dashed; } .slip i { display: flex; justify-content: space-between; gap: .5rem; font-style: normal; text-transform: uppercase; }
@@ -2196,7 +2195,16 @@ const HERO = {
     lede: "Comfort food catering by Mia. Wings, empanadas, baked mac and banana pudding for your table.",
     cta: { label: "build your order", href: "#full" },
   },
-  media: { src: "img/cup.webp", alt: "Biscoff banana pudding topped with a shortbread cookie, with the OhMia Goodness logo", card: { eyebrow: { slash: "//", label: "in the cup" }, name: "BISCOFF PUDDING", price: "$12", meta: ["BANANA PUDDING", "HOMEMADE"] } },
+  /* The plate cycles through these. "at" picks which part of the photo shows (across, down). */
+  plates: [
+    { name: "Party wings", src: "img/wings.jpg", at: "50% 62%", alt: "A tray of garlic parmesan wings" },
+    { name: "Mac and cheese", src: "img/mac.jpg", at: "50% 75%", alt: "A pan of baked mac and cheese" },
+    { name: "Shrimp skewers", src: "img/shrimp.jpg", at: "50% 50%", alt: "A tray of shrimp skewers with lemon and kale" },
+    { name: "Brunch trays", src: "img/brunch.jpg", at: "50% 100%", alt: "Trays of bacon and sausage" },
+    { name: "Red velvet pudding", src: "img/redvelvet.jpg", at: "50% 100%", alt: "A red velvet pudding cup topped with a shortbread cookie" },
+    { name: "Biscoff pudding", src: "img/biscoff.jpg", at: "85% 50%", alt: "Biscoff banana pudding topped with a shortbread cookie" },
+  ],
+  plateSeconds: 4,
   info: { hours: ["PRE-ORDERS", "ONLY"], address: ["NEW JERSEY", "ATLANTA, GA"], social: SOCIAL },
 };
 const MENU = {
@@ -2533,25 +2541,47 @@ function siteHeader({ links, order, logoMask, brand, info }) {
    product (a WebGL model in the photograph's frame, with the per-piece card),
    the copy column, and the info bar.
    ========================================================================== */
-const CARD_RISE = { tension: 210, friction: 26 };
-function cardMarkup(card) {
-  return `<div class="hero-card-box">
-    <p class="hero-card-eyebrow">${eyebrowMarkup(card.eyebrow.slash, card.eyebrow.label)}</p>
-    <div class="hero-card-row"><p class="hero-card-name">${esc(card.name)}</p><p class="hero-card-price">${esc(card.price)}</p></div>
-    <ul class="hero-card-meta">${card.meta.map((fact, index) => `<li>${index > 0 ? '<i aria-hidden="true"></i>' : ""}${esc(fact)}</li>`).join("")}</ul>
-  </div>`;
+/* One plate at a time. It waits while the tab is hidden, the hero is scrolled
+   away or it is paused, and starts paused under reduced motion. */
+function plateCycle(section, plates, seconds) {
+  const shots = $$(section, ".plate img"), dots = $$(section, ".plate-dot"), name = $(section, ".plate-name"), pause = $(section, ".plate-pause");
+  let now = 0, paused = reduced(), since = Date.now();
+  const show = (next) => {
+    now = next; since = Date.now();
+    shots.forEach((shot, i) => { shot.classList.toggle("on", i === now); if (i === now) shot.removeAttribute("aria-hidden"); else shot.setAttribute("aria-hidden", "true"); });
+    dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === now)));
+    name.textContent = plates[now].name;
+  };
+  const setPaused = (value) => {
+    paused = value; since = Date.now();
+    pause.classList.toggle("off", paused);
+    pause.setAttribute("aria-label", paused ? "Play the pictures" : "Pause the pictures");
+  };
+  setPaused(paused);
+  dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+  pause.addEventListener("click", () => setPaused(!paused));
+  whenReady(() => {
+    since = Date.now();
+    window.setInterval(() => {
+      if (paused || document.hidden || section.getBoundingClientRect().bottom < 80) { since = Date.now(); return; }
+      const next = (now + 1) % shots.length;
+      if (Date.now() - since >= seconds * 1000 && shots[next].complete) show(next);
+    }, 250);
+  });
 }
-function hero({ copy, media, info }) {
+function hero({ copy, plates, plateSeconds, info }) {
   const section = html(`
   <section class="hero" id="top" aria-label="Introduction" data-header-theme="dark">
     ${opalesceMarkup()}
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
       <figure class="hero-media">
-        <div class="hero-model"><div class="hero-lean"><img class="hero-cup" src="${esc(media.src)}" alt="${esc(media.alt)}" width="998" height="995"></div></div>
-        <span class="hero-hit" aria-hidden="true"></span>
+        <div class="hero-model"><div class="hero-lean"><div class="plate">${plates.map((plate, i) => `<img class="${i ? "" : "on"}" src="${esc(plate.src)}" alt="${esc(plate.alt)}" style="object-position:${plate.at}"${i ? ' aria-hidden="true"' : ""}>`).join("")}</div><img class="plate-badge" src="img/logo.png" alt="" width="420" height="413"></div></div>
       </figure>
-      <div class="hero-card">${cardMarkup(media.card)}</div>
+      <div class="plate-nav" role="group" aria-label="Food pictures">
+        <p class="plate-name">${esc(plates[0].name)}</p>
+        <div>${plates.map((plate, i) => `<button type="button" class="plate-dot" aria-label="Show ${esc(plate.name)}" aria-pressed="${!i}"><i></i></button>`).join("")}<button type="button" class="plate-pause" aria-label="Pause the pictures"><i></i></button></div>
+      </div>
       <div class="hero-copy">
         <div class="hero-copy-grid">
           <div class="hero-copy-head">
@@ -2577,10 +2607,10 @@ function hero({ copy, media, info }) {
   </section>`);
   const wire = () => {
     inOwnTask(() => opalesce($(section, ".opalesce")));
-    const figure = $(section, ".hero-media"), hit = $(section, ".hero-hit"), card = $(section, ".hero-card");
+    const figure = $(section, ".hero-media");
     inview(figure, { mode: "once", from: { opacity: 0, scale: 1.06 }, to: { opacity: 1, scale: 1 }, config: { tension: 45, friction: 24 } });
     pointerLean($(section, ".hero-model"), $(section, ".hero-lean"), { drift: 14 });
-    hover(card, { trigger: hit, from: { opacity: 0, y: 18 }, to: { opacity: 1, y: 0 }, config: CARD_RISE });
+    plateCycle(section, plates, plateSeconds);
 
     const gated = [];
     gated.push(inview($(section, ".hero-eyebrow"), { mode: "once", enabled: false, from: { opacity: 0, y: 10 }, to: { opacity: 1, y: 0 }, config: REVEAL_90 }));
