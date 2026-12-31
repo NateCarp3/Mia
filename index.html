@@ -982,12 +982,17 @@ html.lenis, html.lenis body { height: auto; }
 .footer-mark { width: 5rem; height: 5rem; } .pre-mark { width: 6rem; height: 6rem; }
 @media (width >= 64rem) { .footer-mark { top: 2rem; } .footer-tagline { top: 7.6rem; width: 9rem; } }
 .site-header a, .footer-link, .legal-link { padding-block: .5rem; margin-block: -.5rem; }
-/* One wide photo, as large as the open space allows, with every edge faded into the background. */
-.hero .hero-media { position: absolute; inset: 0 0 4.25rem auto; height: auto; width: min(62vw, (100lvh - 4.25rem) * 1.5); min-height: 0; margin: 0; }
+/* Slides: three whole photos in a row, over a blurred copy of themselves that fades out at the edges. */
+.hero .hero-media { position: absolute; inset: 0 0 4.25rem auto; height: auto; width: 65vw; min-height: 0; margin: 0; }
 .hero-lean, .plate { position: absolute; inset: 0; }
-.plate { --fx: 15%; --fr: 6%; --fy: 14%; --ease-x: transparent, #0003 calc(var(--fx) * .3), #000b calc(var(--fx) * .7), #000 var(--fx), #000 calc(100% - var(--fr)), #000b calc(100% - var(--fr) * .7), #0003 calc(100% - var(--fr) * .3), transparent; --ease-y: transparent, #0003 calc(var(--fy) * .3), #000b calc(var(--fy) * .7), #000 var(--fy), #000 calc(100% - var(--fy)), #000b calc(100% - var(--fy) * .7), #0003 calc(100% - var(--fy) * .3), transparent; -webkit-mask-image: linear-gradient(to right, var(--ease-x)), linear-gradient(to bottom, var(--ease-y)); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, var(--ease-x)), linear-gradient(to bottom, var(--ease-y)); mask-composite: intersect; }
-.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.1s ease; }
-.plate img.on { opacity: 1; }
+.plate { container-type: size; --pt: 5rem; --pb: 1.75rem; --pl: 2.5rem; --pr: 2.5rem; --gap: 1rem; }
+.slide-back { --fx: 15%; --fr: 6%; --fy: 14%; --ease-x: transparent, #0003 calc(var(--fx) * .3), #000b calc(var(--fx) * .7), #000 var(--fx), #000 calc(100% - var(--fr)), #000b calc(100% - var(--fr) * .7), #0003 calc(100% - var(--fr) * .3), transparent; --ease-y: transparent, #0003 calc(var(--fy) * .3), #000b calc(var(--fy) * .7), #000 var(--fy), #000 calc(100% - var(--fy)), #000b calc(100% - var(--fy) * .7), #0003 calc(100% - var(--fy) * .3), transparent; -webkit-mask-image: linear-gradient(to right, var(--ease-x)), linear-gradient(to bottom, var(--ease-y)); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, var(--ease-x)), linear-gradient(to bottom, var(--ease-y)); mask-composite: intersect; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+.slide.on { opacity: 1; }
+.slide-back { position: absolute; inset: 0; display: flex; filter: blur(48px) brightness(.75); }
+.slide-back img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; }
+.slide-row { position: absolute; left: var(--pl); right: var(--pr); top: var(--pt); bottom: var(--pb); display: flex; align-items: center; gap: var(--gap); margin-inline: auto; max-width: calc((100cqh - var(--pt) - var(--pb)) * var(--sum) + 2 * var(--gap)); }
+.slide-row img { flex: 1 1 0; min-width: 0; width: 0; height: auto; box-shadow: 0 18px 44px #0009; }
 .plate-nav { position: absolute; z-index: 11; right: 1.25rem; bottom: 1.1rem; text-align: right; color: var(--foreground); }
 .plate-nav > div { display: flex; justify-content: flex-end; margin-right: -.45rem; }
 .plate-nav { text-shadow: 0 1px 10px #160504, 0 0 3px #160504; }
@@ -996,9 +1001,9 @@ html.lenis, html.lenis body { height: auto; }
 .plate-dot i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; transition: background .3s; } .plate-dot[aria-pressed="true"] i { background: var(--accent); border-color: var(--accent); }
 .plate-pause i { width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; } .plate-pause.off i { width: 0; height: 0; border-color: transparent transparent transparent currentColor; border-width: 6px 0 6px 10px; }
 @media (width >= 64rem) { .plate-nav { right: 2.5rem; bottom: 2rem; } .plate-name { font-size: 1.5rem; } }
-@media (width >= 40rem) and (width < 64rem) { .hero { min-height: 60rem; } .hero .hero-media { inset: auto 0 5rem auto; aspect-ratio: 5 / 4; width: min(100%, (100lvh - 35rem) * 1.25); min-width: 34rem; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
-@media (width < 40rem) { .hero { min-height: 49rem; } .hero .hero-media { inset: auto 0 7.2rem 0; aspect-ratio: 5 / 4; width: 100%; } .plate { --fx: 9%; --fr: 9%; } .plate-nav { bottom: 4.1rem; } }
-@media (prefers-reduced-motion: reduce) { .plate img { transition: none; } }
+@media (width >= 40rem) and (width < 64rem) { .hero { min-height: 60rem; } .hero .hero-media { inset: 30.5rem 0 5.5rem 0; width: auto; } .plate { --pt: 1.5rem; --pb: 1.5rem; } .plate-nav { right: 2.5rem; bottom: 2rem; } }
+@media (width < 40rem) { .hero { min-height: 46rem; } .hero .hero-media { inset: auto 0 7.4rem 0; width: auto; height: min(100% - 34rem, 66vw); } .plate { --pt: .75rem; --pb: .75rem; --pl: 1.25rem; --pr: 1.25rem; --gap: .5rem; } .slide-back { --fx: 6%; --fr: 6%; filter: blur(24px) brightness(.75); } .plate-nav { bottom: 4.1rem; } }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 .mark-link { margin-block: 0 !important; padding-block: 0 !important; }
 .menu-photo { width: 100%; height: 108%; object-fit: cover; }
 .slip { display: flex; flex-direction: column; gap: .55rem; width: 100%; height: 88%; padding: 1.6rem 1.2rem; background: #fff; color: var(--foreground-inverse); font: .75rem/1.2 var(--font-mono); box-shadow: 0 1rem 2.5rem #16050426; }
@@ -2196,23 +2201,32 @@ const HERO = {
     lede: "Comfort food catering by Mia. Wings, empanadas, baked mac and banana pudding for your table.",
     cta: { label: "build your order", href: "#full" },
   },
-  /* The intro cycles through these. Use wide photos, 7:5 (1400 x 1000 or larger). */
-  plates: [
-    { name: "Full buffet", src: "img/intro-buffet.jpg", alt: "A buffet line with shrimp skewers and empanadas in chafing dishes" },
-    { name: "Party wings", src: "img/intro-wings.jpg", alt: "Garlic parmesan wings" },
-    { name: "Brunch trays", src: "img/intro-brunch.jpg", alt: "Trays of French toast, eggs, grits and sausage" },
-    { name: "Salmon pasta", src: "img/intro-salmon.jpg", alt: "Grilled salmon over creamy penne" },
-    { name: "Salads and veggie cups", src: "img/intro-salad.jpg", alt: "A tray of kale quinoa salad beside cups of carrots and celery" },
-    { name: "Peach cobbler cups", src: "img/intro-cobbler.jpg", alt: "Rows of peach cobbler cups" },
+  /* The intro slides: three tall photos each, always shown whole. Give each photo's real width and height. */
+  slides: [
+    { name: "Wings, full buffet, mac and cheese", photos: [
+      { src: "img/tray-wings.jpg", width: 760, height: 1347, alt: "A full tray of garlic wings" },
+      { src: "img/tray-buffet.jpg", width: 760, height: 1012, alt: "A buffet line with shrimp skewers and empanadas in chafing dishes" },
+      { src: "img/tray-mac.jpg", width: 720, height: 1276, alt: "A pan of baked mac and cheese" },
+    ] },
+    { name: "Brunch, salmon pasta, meal prep", photos: [
+      { src: "img/tray-brunch.jpg", width: 760, height: 1347, alt: "Trays of French toast, eggs, grits, sausage and bacon" },
+      { src: "img/tray-salmon.jpg", width: 760, height: 951, alt: "Grilled salmon over creamy penne" },
+      { src: "img/tray-mealprep.jpg", width: 760, height: 1347, alt: "Meal prep boxes with grilled salmon, rice and vegetables" },
+    ] },
+    { name: "Red velvet, peach cobbler, Biscoff", photos: [
+      { src: "img/tray-redvelvet.jpg", width: 760, height: 1350, alt: "Red velvet pudding cups topped with shortbread cookies" },
+      { src: "img/tray-cobbler.jpg", width: 760, height: 1012, alt: "Rows of peach cobbler cups" },
+      { src: "img/tray-biscoff.jpg", width: 760, height: 1350, alt: "A cup of Biscoff banana pudding topped with a shortbread cookie" },
+    ] },
   ],
-  plateSeconds: 4,
+  slideSeconds: 5,
   info: { hours: ["PRE-ORDERS", "ONLY"], address: ["NEW JERSEY", "ATLANTA, GA"], social: SOCIAL },
 };
 const MENU = {
   intro: { eyebrow: { slash: "//", label: "the favorites" }, heading: "THE TRAYS THEY ASK FOR", lede: "Half pans, full pans and party counts, all made to order." },
   cta: { cta: { label: "see the full menu", href: "#full" } },
   items: [
-    { index: "01", name: "PARTY WINGS", price: "$45", src: "img/wings.jpg", alt: "A tray of garlic parmesan wings" },
+    { index: "01", name: "PARTY WINGS", price: "$45", src: "img/tray-wings.jpg", alt: "A full tray of garlic wings" },
     { index: "02", name: "MAC & CHEESE", price: "$45", src: "img/mac.jpg", alt: "A pan of baked mac and cheese" },
     { index: "03", name: "EMPANADAS", price: "$50", src: "img/empanadas.jpg", alt: "A shrimp empanada pulled open" },
     { index: "04", name: "BISCOFF PUDDING", price: "$12", src: "img/biscoff.jpg", alt: "A cup of Biscoff banana pudding" },
@@ -2542,16 +2556,16 @@ function siteHeader({ links, order, logoMask, brand, info }) {
    product (a WebGL model in the photograph's frame, with the per-piece card),
    the copy column, and the info bar.
    ========================================================================== */
-/* One plate at a time. It waits while the tab is hidden, the hero is scrolled
+/* One slide at a time. It waits while the tab is hidden, the hero is scrolled
    away or it is paused, and starts paused under reduced motion. */
-function plateCycle(section, plates, seconds) {
-  const shots = $$(section, ".plate img"), dots = $$(section, ".plate-dot"), name = $(section, ".plate-name"), pause = $(section, ".plate-pause");
+function slideCycle(section, slides, seconds) {
+  const shots = $$(section, ".slide"), dots = $$(section, ".plate-dot"), name = $(section, ".plate-name"), pause = $(section, ".plate-pause");
   let now = 0, paused = reduced(), since = Date.now();
   const show = (next) => {
     now = next; since = Date.now();
     shots.forEach((shot, i) => { shot.classList.toggle("on", i === now); if (i === now) shot.removeAttribute("aria-hidden"); else shot.setAttribute("aria-hidden", "true"); });
     dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === now)));
-    name.textContent = plates[now].name;
+    name.textContent = slides[now].name;
   };
   const setPaused = (value) => {
     paused = value; since = Date.now();
@@ -2566,22 +2580,22 @@ function plateCycle(section, plates, seconds) {
     window.setInterval(() => {
       if (paused || document.hidden || section.getBoundingClientRect().bottom < 80) { since = Date.now(); return; }
       const next = (now + 1) % shots.length;
-      if (Date.now() - since >= seconds * 1000 && shots[next].complete) show(next);
+      if (Date.now() - since >= seconds * 1000 && $$(shots[next], "img").every((img) => img.complete)) show(next);
     }, 250);
   });
 }
-function hero({ copy, plates, plateSeconds, info }) {
+function hero({ copy, slides, slideSeconds, info }) {
   const section = html(`
   <section class="hero" id="top" aria-label="Introduction" data-header-theme="dark">
     ${opalesceMarkup()}
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
       <figure class="hero-media">
-        <div class="hero-model"><div class="hero-lean"><div class="plate">${plates.map((plate, i) => `<img class="${i ? "" : "on"}" src="${esc(plate.src)}" alt="${esc(plate.alt)}" width="1400" height="1000"${i ? ' aria-hidden="true"' : ""}>`).join("")}</div></div></div>
+        <div class="hero-model"><div class="hero-lean"><div class="plate">${slides.map((slide, i) => `<div class="slide${i ? "" : " on"}"${i ? ' aria-hidden="true"' : ""} style="--sum:${slide.photos.reduce((sum, photo) => sum + photo.width / photo.height, 0)}"><div class="slide-back" aria-hidden="true">${slide.photos.map((photo) => `<img src="${esc(photo.src)}" alt="">`).join("")}</div><div class="slide-row">${slide.photos.map((photo) => `<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" style="flex-grow:${photo.width / photo.height}">`).join("")}</div></div>`).join("")}</div></div></div>
       </figure>
       <div class="plate-nav" role="group" aria-label="Food pictures">
-        <p class="plate-name">${esc(plates[0].name)}</p>
-        <div>${plates.map((plate, i) => `<button type="button" class="plate-dot" aria-label="Show ${esc(plate.name)}" aria-pressed="${!i}"><i></i></button>`).join("")}<button type="button" class="plate-pause" aria-label="Pause the pictures"><i></i></button></div>
+        <p class="plate-name">${esc(slides[0].name)}</p>
+        <div>${slides.map((slide, i) => `<button type="button" class="plate-dot" aria-label="Show ${esc(slide.name)}" aria-pressed="${!i}"><i></i></button>`).join("")}<button type="button" class="plate-pause" aria-label="Pause the pictures"><i></i></button></div>
       </div>
       <div class="hero-copy">
         <div class="hero-copy-grid">
@@ -2610,7 +2624,7 @@ function hero({ copy, plates, plateSeconds, info }) {
     inOwnTask(() => opalesce($(section, ".opalesce")));
     const figure = $(section, ".hero-media");
     inview(figure, { mode: "once", from: { opacity: 0, scale: 1.06 }, to: { opacity: 1, scale: 1 }, config: { tension: 45, friction: 24 } });
-    plateCycle(section, plates, plateSeconds);
+    slideCycle(section, slides, slideSeconds);
 
     const gated = [];
     gated.push(inview($(section, ".hero-eyebrow"), { mode: "once", enabled: false, from: { opacity: 0, y: 10 }, to: { opacity: 1, y: 0 }, config: REVEAL_90 }));
